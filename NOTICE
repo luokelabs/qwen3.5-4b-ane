@@ -1,0 +1,18 @@
+qwen3.5-4b-ane
+Copyright 2026 the qwen3.5-4b-ane authors (Luoke Labs). Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+This project uses or derives from:
+
+- Qwen3.5-4B (https://huggingface.co/Qwen/Qwen3.5-4B), Copyright Alibaba Cloud, Apache License 2.0. The released ANE
+  weights (https://huggingface.co/luokelabs/Qwen3.5-4B-CoreAI-ANE) are a converted and quantized derivative; they carry
+  their own LICENSE and NOTICE.
+- ANEMLL Forge (https://github.com/Anemll/anemll-forge), Copyright (c) 2026 ANEMLL contributors, MIT License.
+  Not vendored: scripts/setup.sh clones it into third_party/ and applies patches/anemll-forge/. export/tree_build.py and
+  export/mtp_build.py build on its coreai/qwen38_coreai_build.py; quant/gptq.sh runs its scripts/qwen38_gptq_27b.py;
+  quant/head_gptq.py uses its quantize_linear; the runtimes use its Swift bridge; eval/quality.py follows the metrics of
+  its scripts/m6_kl512_eval.py.
+- MLX and mlx-lm (https://github.com/ml-explore), MIT License: GPU comparison, chat calibration answers, quality evaluation.
+  ios/ uses MLX Swift (https://github.com/ml-explore/mlx-swift), MIT License, for the phone GPU baseline.
+- Hugging Face transformers and tokenizers (Apache-2.0).
+- WikiText-2 (Salesforce/wikitext) and Chinese Wikipedia (wikimedia/wikipedia), CC BY-SA: calibration and evaluation
+  text, downloaded by quant/calib_data.py; nothing from them is stored in this repository.

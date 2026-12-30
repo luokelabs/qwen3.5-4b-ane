@@ -1,0 +1,13 @@
+.venv*/
+third_party/
+models/
+work/
+logs/
+build/
+results/
+__pycache__/
+*.pyc
+.DS_Store
+ios/*.xcodeproj/
+ios/Models/
+ios/results/
