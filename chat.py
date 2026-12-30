@@ -90,6 +90,8 @@ while len(out) < n_max and out[-1] not in EOS:
     m.accept_path(path)
     if M is not None:
         y_last = M.commit(hr, right)[-1]
+    if any(t in EOS for t in right):                # stop at the end-of-turn token, drop what was accepted after it
+        right = right[:next(i for i, t in enumerate(right) if t in EOS) + 1]
     out += right
     s = tok.decode([t for t in out if t not in EOS])
     if not s.endswith("�"):                    # wait for the rest of a split UTF-8 character
